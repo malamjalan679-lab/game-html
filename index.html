@@ -941,7 +941,7 @@ function lindungi(g,jenis,i){const u=g.userData;if(u.jenis!==jenis){if(u.alatH)u
 if(jenis){u.simpan=u.simpan||{};u.alatH=u.simpan[jenis]||(u.simpan[jenis]=buatAlat(g,jenis,i));u.alatH.visible=true}}
 if(jenis=='payung'){const a=g.arms[1];a.rotation.x=-.5;a.e.rotation.x=-1.8}else if(jenis=='daun')g.arms.forEach(a=>{a.rotation.x=-2.6;a.e.rotation.x=-.5})}
 const gambarH=ren.render.bind(ren);
-ren.render=(sc,c)=>{if(c===cam)
+ren.render=(sc,c)=>{if(c===cam){
 semua.forEach((g,i)=>{const n=npcs.find(n=>n.g===g),naik=n&&n.v&&n.v.visible&&n.mode=='jalan'&&!n.balik,duduk=g.legs[0].rotation.x<-1;
 let j=null;if(rain){if(naik)j='mantel';else if(!duduk&&!teduh(g.position.x,g.position.z)&&!(n&&n.mode=='makan')&&!anak.some(k=>k.g===g&&!g.userData.acara))j=['payung','daun','payung','daun','payung'][i%5]}
 if(j||g.userData.jenis)lindungi(g,j,i)});
